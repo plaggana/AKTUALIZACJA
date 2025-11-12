@@ -1,0 +1,27 @@
+name: StarStable Weekly Bot
+
+on:
+  schedule:
+    - cron: '0 9 * * 3'  # środa o 9:00 UTC (czyli 10:00 czasu polskiego)
+  workflow_dispatch:  # pozwala też uruchomić ręcznie
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: pip install requests beautifulsoup4
+
+    - name: Run StarStable bot
+      env:
+        DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      run: python starstable_bot.py
